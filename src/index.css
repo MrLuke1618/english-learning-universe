@@ -1,0 +1,204 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Inter:wght@400;500;600;750;900&display=swap');
+
+:root {
+  --blue-wisdom: #2B6CB0;
+  --yellow-energy: #F6AD55;
+  --green-growth: #9AE6B4;
+  --cream-bg: #FAF6F0; /* Soft soothing ivory cream for children's eyes */
+  --coral-heart: #F87171;
+  --orange-accent: #FB923C;
+}
+
+body {
+  background-color: var(--cream-bg);
+  color: #000000;
+  font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  min-height: 100vh;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Base custom classes */
+.serif {
+  font-family: 'Cormorant Garamond', serif;
+}
+
+/* High Contrast Glass Cards for Light Mode */
+.glass-card {
+  background: #ffffff;
+  border: 2.5px solid #1E293B; /* Sleeker, thinner, high-contrast crisp border */
+  box-shadow: 5px 5px 0px 0px #2B6CB0; /* Beautiful interactive pop shadow */
+  border-radius: 24px;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Custom Scrollbars */
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Premium Dark Mode Overrides */
+.dark-mode-active {
+  background-color: #0A0F1D !important; /* Premium dark starry navy */
+  color: #F8FAFC !important;
+}
+
+.dark-mode-active .glass-card {
+  background: #151F32 !important; /* Cozy dark metallic slate card */
+  border: 2.5px solid #F59E0B !important; /* Royal warm golden-amber border */
+  box-shadow: 5px 5px 0px 0px #D97706 !important; /* Gorgeous glowing amber shadow */
+  color: #F8FAFC !important;
+}
+
+/* AUTOMATIC COMPATIBILITY CONVERTERS FOR DARK MODE */
+/* Overrides all inline bg-white and bg-slate-50 occurrences inside Dark Mode gracefully */
+.dark-mode-active .bg-white {
+  background-color: #151F32 !important;
+  color: #F1F5F9 !important;
+  border-color: #334155 !important;
+}
+
+.dark-mode-active .bg-slate-50 {
+  background-color: #0E1626 !important;
+  color: #E2E8F0 !important;
+  border-color: #1F293D !important;
+}
+
+/* Converter for standard gray borders and text labels to high contrast in Dark Mode */
+.dark-mode-active .border-gray-100,
+.dark-mode-active .border-gray-150,
+.dark-mode-active .border-gray-200,
+.dark-mode-active .border-slate-150,
+.dark-mode-active .border-slate-200,
+.dark-mode-active .border-slate-350 {
+  border-color: #2D3748 !important;
+}
+
+.dark-mode-active .text-slate-800,
+.dark-mode-active .text-slate-700,
+.dark-mode-active .text-slate-650,
+.dark-mode-active .text-slate-600 {
+  color: #E2E8F0 !important;
+}
+
+.dark-mode-active .text-slate-400,
+.dark-mode-active .text-slate-500 {
+  color: #94A3B8 !important;
+}
+
+/* Chat text updates for Dark Mode */
+.dark-mode-active .text-slate-900,
+.dark-mode-active .text-slate-950 {
+  color: #FFFFFF !important;
+}
+
+.dark-mode-active .text-[#2B6CB0] {
+  color: #60A5FA !important; /* Clear readable sky-blue */
+}
+
+/* Certificate and Quiz adaptive box */
+.dark-mode-active .bg-emerald-50,
+.dark-mode-active .bg-rose-50,
+.dark-mode-active .bg-[#FDFBF7],
+.dark-mode-active .bg-amber-50\/50,
+.dark-mode-active .bg-[#FDFBF7] {
+  background-color: #0F172A !important;
+  border-color: #3B82F6/40 !important;
+}
+
+.dark-mode-active .bg-emerald-50 text,
+.dark-mode-active .bg-emerald-50 p {
+  color: #34D399 !important;
+}
+
+/* Input fields overrides */
+.dark-mode-active input {
+  background-color: #0F172A !important;
+  border-color: #334155 !important;
+  color: #FFFFFF !important;
+}
+
+.dark-mode-active input::placeholder {
+  color: #64748B !important;
+}
+
+.dark-mode-active .text-blue-800 {
+  color: #60A5FA !important;
+}
+
+/* Smooth active focus on states */
+.dark-mode-active .text-slate-850 {
+  color: #F8FAFC !important;
+}
+
+/* Ensure optimization for rendering */
+.dark-mode-active text,
+.dark-mode-active p,
+.dark-mode-active h1,
+.dark-mode-active h2,
+.dark-mode-active h3,
+.dark-mode-active h4,
+.dark-mode-active h5,
+.dark-mode-active span,
+.dark-mode-active div,
+.dark-mode-active label {
+  text-rendering: optimizeLegibility;
+}
+
+/* Sửa lại font chữ thành màu đen khi app đang ở Light Mode */
+#master-container:not(.dark-mode-active) {
+  color: #000000 !important;
+}
+
+#master-container:not(.dark-mode-active) p,
+#master-container:not(.dark-mode-active) span:not(.text-white):not(.text-emerald-500):not(.text-indigo-300):not(.text-[#2B6CB0]):not(.text-amber-300):not(.text-yellow-300):not(.text-red-500):not(.text-rose-500):not(.text-purple-600):not(.text-orange-500):not(.text-blue-500):not(.text-emerald-600):not(.text-lime-600),
+#master-container:not(.dark-mode-active) li,
+#master-container:not(.dark-mode-active) h1,
+#master-container:not(.dark-mode-active) h2,
+#master-container:not(.dark-mode-active) h3,
+#master-container:not(.dark-mode-active) h4,
+#master-container:not(.dark-mode-active) h5,
+#master-container:not(.dark-mode-active) label {
+  color: #000000;
+}
+
+#master-container:not(.dark-mode-active) .text-slate-300,
+#master-container:not(.dark-mode-active) .text-slate-350,
+#master-container:not(.dark-mode-active) .text-slate-400,
+#master-container:not(.dark-mode-active) .text-slate-450,
+#master-container:not(.dark-mode-active) .text-slate-505,
+#master-container:not(.dark-mode-active) .text-slate-500,
+#master-container:not(.dark-mode-active) .text-slate-600,
+#master-container:not(.dark-mode-active) .text-slate-650,
+#master-container:not(.dark-mode-active) .text-slate-705,
+#master-container:not(.dark-mode-active) .text-slate-700,
+#master-container:not(.dark-mode-active) .text-slate-800,
+#master-container:not(.dark-mode-active) .text-slate-850,
+#master-container:not(.dark-mode-active) .text-slate-900,
+#master-container:not(.dark-mode-active) .text-slate-950,
+#master-container:not(.dark-mode-active) .text-gray-300,
+#master-container:not(.dark-mode-active) .text-gray-400,
+#master-container:not(.dark-mode-active) .text-gray-500,
+#master-container:not(.dark-mode-active) .text-gray-600,
+#master-container:not(.dark-mode-active) .text-gray-700,
+#master-container:not(.dark-mode-active) .text-gray-800,
+#master-container:not(.dark-mode-active) .text-gray-900,
+#master-container:not(.dark-mode-active) .text-zinc-400,
+#master-container:not(.dark-mode-active) .text-zinc-500,
+#master-container:not(.dark-mode-active) .text-zinc-650,
+#master-container:not(.dark-mode-active) .text-neutral-500,
+#master-container:not(.dark-mode-active) .text-neutral-600,
+#master-container:not(.dark-mode-active) .text-neutral-700 {
+  color: #000000 !important;
+}

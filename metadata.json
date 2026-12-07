@@ -1,0 +1,8 @@
+{
+  "name": "Remix: Khang\u0027s Learning Universe",
+  "description": "An interactive, smart learning platform for Khang (Grade 3) focusing on Oxford Discover 1 English grammar, science, and math with positive AI feedback, sensory maps, and progress reporting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
