@@ -10,12 +10,61 @@
   --orange-accent: #FB923C;
 }
 
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
 body {
   background-color: var(--cream-bg);
   color: #000000;
   font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
-  min-height: 100vh;
   transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* 60fps Kokoro Stage SVG Micro-Animations */
+@keyframes actorIdle {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-2.5px); }
+}
+@keyframes sceneFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes sceneWave {
+  0%, 100% { opacity: 0.45; transform: scaleY(0.92); transform-origin: bottom; }
+  50% { opacity: 1; transform: scaleY(1.08); transform-origin: bottom; }
+}
+@keyframes sceneSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.scene-actor {
+  animation: actorIdle 2.4s ease-in-out infinite;
+}
+.scene-float {
+  animation: sceneFloat 3.1s ease-in-out infinite;
+}
+.scene-wave {
+  animation: sceneWave 0.9s ease-in-out infinite;
+}
+.scene-spin {
+  animation: sceneSpin 2.2s linear infinite;
+}
+
+/* Hidden scrollbar ONLY for live chat message logs */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 /* Base custom classes */
